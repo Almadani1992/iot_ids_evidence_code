@@ -1,0 +1,28 @@
+{
+ "rows": 157800,
+ "distinct_rows": 139101,
+ "duplicate_rows": 18699,
+ "duplicate_pct": 11.84980988593156,
+ "conflicting_vectors": 111,
+ "rows_in_conflicting_vectors": 16689,
+ "conflicting_pct": 10.576045627376425,
+ "dataset": "Edge-IIoTset (ML release)",
+ "features": 37,
+ "duplicate_pct_per_class": {
+  "Backdoor": 3.2368808239333005,
+  "DDoS_HTTP": 0.6249408199981062,
+  "DDoS_ICMP": 7.054648687012065,
+  "DDoS_TCP": 0.0,
+  "DDoS_UDP": 90.32280314526142,
+  "Fingerprinting": 14.785214785214785,
+  "MITM": 70.51070840197694,
+  "Normal": 0.8230113987078721,
+  "Password": 0.17018720592651918,
+  "Port_Scanning": 11.41892562804091,
+  "Ransomware": 11.31350114416476,
+  "SQL_injection": 0.28125303074386576,
+  "Uploading": 0.5355925601324374,
+  "Vulnerability_scanner": 0.1389440254069075,
+  "XSS": 5.063668921607641
+ }
+}

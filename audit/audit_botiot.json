@@ -1,0 +1,18 @@
+{
+ "rows": 1440708,
+ "distinct_rows": 380576,
+ "duplicate_rows": 1060132,
+ "duplicate_pct": 73.58409892913762,
+ "conflicting_vectors": 235,
+ "rows_in_conflicting_vectors": 86055,
+ "conflicting_pct": 5.973104890095703,
+ "dataset": "botiot NF-v3 (uniform 0.085 sample of 16,933,808 rows; lower bound)",
+ "features": 46,
+ "duplicate_pct_per_class": {
+  "Benign": 73.10770638005945,
+  "DDoS": 71.31556611222234,
+  "DoS": 70.631023237449,
+  "Reconnaissance": 97.12847777477795,
+  "Theft": 69.8529411764706
+ }
+}

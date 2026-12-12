@@ -1,0 +1,11 @@
+{
+ "rows": 7062606,
+ "distinct_rows_float32": 2278176,
+ "duplicate_pct_float32": 67.74312484655097,
+ "rows_in_conflicting_vectors_float32": 965554,
+ "conflicting_pct_float32": 13.671355870623392,
+ "conflicting_rows_by_class": {
+  "gafgyt_udp": 945395,
+  "gafgyt_tcp": 20159
+ }
+}

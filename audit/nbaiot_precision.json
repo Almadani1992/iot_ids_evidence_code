@@ -1,0 +1,57 @@
+{
+ "benign": {
+  "rows": 555932,
+  "distinct_float64": 513497,
+  "distinct_float32": 513482
+ },
+ "mirai_ack": {
+  "rows": 643821,
+  "distinct_float64": 280144,
+  "distinct_float32": 280144
+ },
+ "mirai_scan": {
+  "rows": 537979,
+  "distinct_float64": 256151,
+  "distinct_float32": 256151
+ },
+ "mirai_syn": {
+  "rows": 733299,
+  "distinct_float64": 317115,
+  "distinct_float32": 317114
+ },
+ "mirai_udp": {
+  "rows": 1229999,
+  "distinct_float64": 555973,
+  "distinct_float32": 555971
+ },
+ "mirai_udpplain": {
+  "rows": 523304,
+  "distinct_float64": 230508,
+  "distinct_float32": 230507
+ },
+ "gafgyt_combo": {
+  "rows": 515156,
+  "distinct_float64": 62213,
+  "distinct_float32": 62213
+ },
+ "gafgyt_junk": {
+  "rows": 261789,
+  "distinct_float64": 31293,
+  "distinct_float32": 31293
+ },
+ "gafgyt_scan": {
+  "rows": 255111,
+  "distinct_float64": 31087,
+  "distinct_float32": 31087
+ },
+ "gafgyt_tcp": {
+  "rows": 859850,
+  "distinct_float64": 97030,
+  "distinct_float32": 102
+ },
+ "gafgyt_udp": {
+  "rows": 946366,
+  "distinct_float64": 107665,
+  "distinct_float32": 114
+ }
+}

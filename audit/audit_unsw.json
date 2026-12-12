@@ -1,0 +1,23 @@
+{
+ "rows": 1419321,
+ "distinct_rows": 670713,
+ "duplicate_rows": 748608,
+ "duplicate_pct": 52.74409383078247,
+ "conflicting_vectors": 680,
+ "rows_in_conflicting_vectors": 18398,
+ "conflicting_pct": 1.296253631137706,
+ "dataset": "unsw NF-v3 (uniform 0.6 sample of 2,365,424 rows; lower bound)",
+ "features": 46,
+ "duplicate_pct_per_class": {
+  "Analysis": 0.0,
+  "Backdoor": 21.451440768409817,
+  "Benign": 54.42835230146781,
+  "DoS": 9.837867546029129,
+  "Exploits": 5.2204311516799375,
+  "Fuzzers": 19.00481383240004,
+  "Generic": 70.5842903847766,
+  "Reconnaissance": 29.60642255727433,
+  "Shellcode": 25.505226480836235,
+  "Worms": 12.5
+ }
+}

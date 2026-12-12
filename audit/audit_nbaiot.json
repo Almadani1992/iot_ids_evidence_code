@@ -1,0 +1,69 @@
+{
+ "rows": 7062606,
+ "distinct_rows": 2482676,
+ "duplicate_rows": 4579930,
+ "duplicate_pct": 64.84759308391266,
+ "conflicting_vectors": 0,
+ "rows_in_conflicting_vectors": 0,
+ "conflicting_pct": 0.0,
+ "dataset": "N-BaIoT (9 devices)",
+ "features": 115,
+ "per_class": {
+  "benign": {
+   "rows": 555932,
+   "distinct": 513497,
+   "duplicate_pct": 7.633127792607729
+  },
+  "gafgyt_combo": {
+   "rows": 515156,
+   "distinct": 62213,
+   "duplicate_pct": 87.9234639604314
+  },
+  "gafgyt_junk": {
+   "rows": 261789,
+   "distinct": 31293,
+   "duplicate_pct": 88.04648018060347
+  },
+  "gafgyt_scan": {
+   "rows": 255111,
+   "distinct": 31087,
+   "duplicate_pct": 87.81432396094249
+  },
+  "gafgyt_tcp": {
+   "rows": 859850,
+   "distinct": 97030,
+   "duplicate_pct": 88.71547362912136
+  },
+  "gafgyt_udp": {
+   "rows": 946366,
+   "distinct": 107665,
+   "duplicate_pct": 88.62332332311178
+  },
+  "mirai_ack": {
+   "rows": 643821,
+   "distinct": 280144,
+   "duplicate_pct": 56.48728450920365
+  },
+  "mirai_scan": {
+   "rows": 537979,
+   "distinct": 256151,
+   "duplicate_pct": 52.38643144063244
+  },
+  "mirai_syn": {
+   "rows": 733299,
+   "distinct": 317115,
+   "duplicate_pct": 56.755020803246694
+  },
+  "mirai_udp": {
+   "rows": 1229999,
+   "distinct": 555973,
+   "duplicate_pct": 54.79890634057426
+  },
+  "mirai_udpplain": {
+   "rows": 523304,
+   "distinct": 230508,
+   "duplicate_pct": 55.95141638512222
+  }
+ },
+ "top_conflicting_label_sets": {}
+}
