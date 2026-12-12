@@ -1,0 +1,8 @@
+{"site": "iot23", "seed": 0, "B": 50, "sel": "random", "classes_hit": 6, "n_classes": 6, "full": 0.858583941631609, "labeled_only": 0.5872089814495346, "prop_acc": 0.2451111111111111, "propagated": 0.19385839189606968}
+{"site": "iot23", "seed": 0, "B": 50, "sel": "typical", "classes_hit": 6, "n_classes": 6, "full": 0.858583941631609, "labeled_only": 0.6126770169503214, "prop_acc": 0.24083333333333334, "propagated": 0.1703195949286097}
+{"site": "iot23", "seed": 0, "B": 100, "sel": "random", "classes_hit": 6, "n_classes": 6, "full": 0.858583941631609, "labeled_only": 0.7593716594770625, "prop_acc": 0.3263333333333333, "propagated": 0.3087434226566375}
+{"site": "iot23", "seed": 0, "B": 100, "sel": "typical", "classes_hit": 6, "n_classes": 6, "full": 0.858583941631609, "labeled_only": 0.7072239456707753, "prop_acc": 0.33544444444444443, "propagated": 0.3244046942449869}
+{"site": "iot23", "seed": 0, "B": 200, "sel": "random", "classes_hit": 6, "n_classes": 6, "full": 0.858583941631609, "labeled_only": 0.8145939370713786, "prop_acc": 0.4637777777777778, "propagated": 0.47300811799196835}
+{"site": "iot23", "seed": 0, "B": 200, "sel": "typical", "classes_hit": 6, "n_classes": 6, "full": 0.858583941631609, "labeled_only": 0.7762851544712337, "prop_acc": 0.46066666666666667, "propagated": 0.46252762705394207}
+{"site": "iot23", "seed": 0, "B": 500, "sel": "random", "classes_hit": 6, "n_classes": 6, "full": 0.858583941631609, "labeled_only": 0.8109348893236534, "prop_acc": 0.6403888888888889, "propagated": 0.6601379533154611}
+{"site": "iot23", "seed": 0, "B": 500, "sel": "typical", "classes_hit": 6, "n_classes": 6, "full": 0.858583941631609, "labeled_only": 0.7966666961446428, "prop_acc": 0.6242777777777778, "propagated": 0.622462282040619}

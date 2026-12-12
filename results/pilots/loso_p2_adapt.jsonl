@@ -1,0 +1,3 @@
+{"exp": "loso_p2_adapt", "method": "sem", "held": "botiot", "seed": 0, "k": 5, "proto": 0.36274801738430557, "emb_lr": 0.3575600045962333, "head_ft": 0.4606270397295783, "raw_lr": 0.5469000026760726}
+{"exp": "loso_p2_adapt", "method": "sem", "held": "botiot", "seed": 0, "k": 20, "proto": 0.5511217628046214, "emb_lr": 0.5569877390781782, "head_ft": 0.5744513872335687, "raw_lr": 0.6560725363515347}
+{"exp": "loso_p2_adapt", "method": "sem", "held": "botiot", "seed": 0, "k": 100, "proto": 0.5487424026244193, "emb_lr": 0.6593806883839257, "head_ft": 0.7011062702107609, "raw_lr": 0.7746720701833534}
