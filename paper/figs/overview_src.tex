@@ -1,0 +1,163 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage[scaled=0.92]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{sansmath}\sansmath
+\usepackage{amsmath,amssymb,bm}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds,calc,shapes.misc,decorations.pathreplacing}
+\definecolor{ink}{HTML}{1F2937}
+\definecolor{mute}{HTML}{6B7280}
+\definecolor{line}{HTML}{D1D5DB}
+\definecolor{cA}{HTML}{257DE0}
+\definecolor{cB}{HTML}{E8681F}
+\definecolor{cC}{HTML}{00A884}
+\definecolor{cV}{HTML}{6A4CE2}
+\definecolor{cR}{HTML}{D64545}
+\definecolor{cY}{HTML}{E0A000}
+\definecolor{bgA}{HTML}{F4F6F9}
+\definecolor{bgB}{HTML}{FDF3EC}
+\definecolor{bgC}{HTML}{EEF4FD}
+\definecolor{bgD}{HTML}{E9F8F3}
+\newcommand{\tn}{\fontsize{5.9}{6.8}\selectfont}
+\newcommand{\tf}{\fontsize{5.2}{6}\selectfont\ttfamily}
+\begin{document}
+\begin{tikzpicture}[
+  font=\scriptsize\color{ink},
+  >={Stealth[length=1.7mm,width=1.4mm]},
+  card/.style={rounded corners=2.5pt, fill=white, draw=line, line width=0.4pt},
+  pill/.style={rounded rectangle, fill=#1, text=white, font=\scriptsize\bfseries, inner xsep=5pt, inner ysep=2.2pt},
+  badge/.style={rounded corners=1pt, fill=#1!14, text=#1!80!black, font=\tn\bfseries, inner sep=1.2pt},
+  flow/.style={->, draw=mute, line width=0.6pt},
+  capt/.style={font=\tn\color{mute}},
+  step/.style={rounded corners=2pt, fill=white, draw=#1!60, line width=0.5pt, font=\tn, minimum width=33mm, minimum height=4.3mm, anchor=north west, align=left, text width=31mm},
+]
+% =====================================================================================
+% (1) six benchmarks
+% =====================================================================================
+\fill[bgA, rounded corners=6pt] (-0.2,0.55) rectangle (4.25,-6.55);
+\node[pill=ink, anchor=west] at (-0.05,0.85) {1\;\;Six public IoT benchmarks};
+\newcommand{\bench}[7]{% name, y, extractor, features, dup, dupfrac, colour
+  \node[card, minimum width=39.5mm, minimum height=8.6mm, anchor=north west] (#1) at (0.05,#2) {};
+  \fill[#7] ($(#1.north west)+(0.02,-0.02)$) rectangle ($(#1.south west)+(0.08,0.02)$);
+  \node[anchor=west, font=\tn\bfseries] at ($(#1.north west)+(0.15,-0.17)$) {#1};
+  \node[badge=#7, anchor=east] at ($(#1.north east)+(-0.08,-0.17)$) {#3};
+  \node[anchor=west, capt] at ($(#1.north west)+(0.15,-0.47)$) {#4 features};
+  \fill[line] ($(#1.north west)+(1.6,-0.52)$) rectangle ($(#1.north west)+(3.1,-0.42)$);
+  \fill[cR!75] ($(#1.north west)+(1.6,-0.52)$) rectangle ($(#1.north west)+(1.6+1.5*#6,-0.42)$);
+  \node[anchor=west, font=\tn] at ($(#1.north west)+(3.15,-0.47)$) {#5};
+  \coordinate (#1e) at (#1.east);
+}
+\bench{CICIoT2023}{0.3}{CIC tool}{37}{30.6\%}{0.306}{cA}
+\bench{Edge-IIoTset}{-0.75}{Wireshark}{34}{11.8\%}{0.118}{cB}
+\bench{N-BaIoT}{-1.8}{Kitsune}{115}{64.8\%}{0.648}{cC}
+\bench{UNSW-NB15}{-2.85}{NetFlow-v3}{46}{$\geq$52.7\%}{0.527}{cY}
+\bench{BoT-IoT}{-3.9}{NetFlow-v3}{46}{$\geq$73.6\%}{0.736}{cV}
+\bench{IoT-23}{-4.95}{Zeek}{50}{0.5\%}{0.005}{cR}
+\node[capt, anchor=north west, align=left] at (0.05,-6.0) {\textcolor{cR!80}{\rule{4mm}{1.4mm}}\; share of duplicate rows in the raw release};
+\draw[decorate, decoration={brace, amplitude=3pt}, line width=0.5pt, draw=cV] (4.08,-2.9) -- (4.08,-4.73)
+   node[midway, right=1pt, font=\tn\color{cV}, align=center, rotate=90, anchor=north] {same schema};
+
+% =====================================================================================
+% (2) audit + clean protocol
+% =====================================================================================
+\fill[bgB, rounded corners=6pt] (4.5,0.55) rectangle (8.75,-6.55);
+\node[pill=cB, anchor=west] at (4.65,0.85) {2\;\;Audit and clean protocol};
+\node[card, minimum width=39.5mm, minimum height=31mm, anchor=north west] (aud) at (4.75,0.3) {};
+\node[anchor=north west, font=\tn\bfseries] at ($(aud.north west)+(0.1,-0.05)$) {RQ1: raw release};
+\foreach \v/\l/\st [count=\r] in {0.31 0.88 6/DoS/ok, 0.31 0.88 6/DoS/dup, 0.31 0.88 6/DDoS/conf, 2.07 0.12 17/Recon/ok, 2.07 0.12 17/Recon/dup, 4.40 0.05 6/Benign/ok}{
+  \pgfmathsetmacro{\yy}{-0.25-\r*0.3}
+  \ifnum\pdfstrcmp{\st}{dup}=0 \fill[line!60] ($(aud.north west)+(0.08,\yy+0.13)$) rectangle ($(aud.north west)+(3.87,\yy-0.13)$);\fi
+  \ifnum\pdfstrcmp{\st}{conf}=0 \fill[cR!15] ($(aud.north west)+(0.08,\yy+0.13)$) rectangle ($(aud.north west)+(3.87,\yy-0.13)$);\fi
+  \node[anchor=west, font=\tf] at ($(aud.north west)+(0.15,\yy)$) {[\v]};
+  \node[anchor=east, font=\tn] at ($(aud.north west)+(3.3,\yy)$) {\l};
+  \ifnum\pdfstrcmp{\st}{dup}=0 \node[badge=mute, anchor=east] at ($(aud.north west)+(3.85,\yy)$) {dup};\fi
+  \ifnum\pdfstrcmp{\st}{conf}=0 \node[badge=cR, anchor=east] at ($(aud.north west)+(3.85,\yy)$) {conf};\fi
+}
+\node[anchor=north west, capt, align=left, text width=37mm] at ($(aud.north west)+(0.1,-2.2)$) {float64 $\rightarrow$ float32: two N-BaIoT classes collapse to $\approx$100 vectors};
+\node[anchor=north west, font=\tn\bfseries] at (4.75,-2.95) {Clean protocol (RQ2--RQ4)};
+\node[step=cB] (s1) at (4.85,-3.25) {\textbf{1}\; remove duplicates and conflicts};
+\node[step=cB, below=1.2mm of s1.south west, anchor=north west] (s2) {\textbf{2}\; float32 and signed log};
+\node[step=cB, below=1.2mm of s2.south west, anchor=north west] (s3) {\textbf{3}\; $\leq$5{,}000 flows per class};
+\node[step=cB, below=1.2mm of s3.south west, anchor=north west] (s4) {\textbf{4}\; 60/10/30 split, 10 seeds};
+\node[step=cB, below=1.2mm of s4.south west, anchor=north west] (s5) {\textbf{5}\; five models, from LR to GBDT};
+\draw[flow] (aud.south) -- ++(0,-0.18);
+
+% =====================================================================================
+% (3) data diagnostics
+% =====================================================================================
+\fill[bgC, rounded corners=6pt] (9.0,0.55) rectangle (13.55,-6.55);
+\node[pill=cA, anchor=west] at (9.15,0.85) {3\;\;Model-agnostic diagnostics};
+% (a) kNN purity
+\node[card, minimum width=42mm, minimum height=14.5mm, anchor=north west] (d1) at (9.2,0.3) {};
+\node[anchor=north west, font=\tn\bfseries, text=cA!85!black] at ($(d1.north west)+(0.08,-0.05)$) {$k$NN class purity $\pi_c$};
+\begin{scope}[shift={($(d1.north west)+(0.75,-0.88)$)}]
+  \draw[line, dashed] (0,0) circle (0.42);
+  \foreach \a/\c in {20/cA,70/cA,120/cR,165/cA,210/cA,255/cR,300/cA,340/cA,95/cA,190/cA}{\fill[\c] (\a:0.3) circle (0.045);}
+  \fill[cA] (0,0) circle (0.07); \draw[ink, line width=0.4pt] (0,0) circle (0.07);
+\end{scope}
+\node[anchor=west, font=\tn, align=left] at ($(d1.north west)+(1.35,-0.7)$) {share of the $k$=10 nearest\\training flows with the same\\label; predicts per-class F1};
+% (b) Bayes range
+\node[card, minimum width=42mm, minimum height=14mm, anchor=north west] (d2) at (9.2,-1.32) {};
+\node[anchor=north west, font=\tn\bfseries, text=cA!85!black] at ($(d2.north west)+(0.08,-0.05)$) {Bayes-error range (Cover--Hart)};
+\begin{scope}[shift={($(d2.north west)+(0.3,-0.85)$)}]
+  \draw[mute, line width=0.5pt] (0,0) -- (3.6,0);
+  \foreach \t in {0,0.9,1.8,2.7,3.6}{\draw[mute] (\t,0.05) -- (\t,-0.05);}
+  \fill[cA!25] (0.9,-0.1) rectangle (2.4,0.1);
+  \draw[cA, line width=0.6pt] (0.9,-0.13) -- (0.9,0.13) (2.4,-0.13) -- (2.4,0.13);
+  \node[font=\tn, above] at (0.9,0.1) {$R^*_{\mathrm{low}}$}; \node[font=\tn, above] at (2.4,0.1) {$R_1$};
+  \fill[cR] (1.3,0) circle (0.06); \node[font=\tn, below, text=cR] at (1.3,-0.06) {model error};
+  \node[font=\tn, below, capt] at (3.3,-0.06) {error};
+\end{scope}
+% (c) network gap
+\node[card, minimum width=42mm, minimum height=15mm, anchor=north west] (d3) at (9.2,-2.9) {};
+\node[anchor=north west, font=\tn\bfseries, text=cA!85!black] at ($(d3.north west)+(0.08,-0.05)$) {Network-gap ratio};
+\begin{scope}[shift={($(d3.north west)+(0.25,-0.95)$)}]
+  \fill[cY!25] (0.45,0.02) ellipse (0.42 and 0.3); \fill[cV!20] (2.15,0.02) ellipse (0.42 and 0.3);
+  \foreach \p in {(0.3,0.1),(0.5,-0.08),(0.6,0.15),(0.35,-0.12)}{\fill[cY] \p circle (0.04);}
+  \foreach \p in {(2.0,0.1),(2.25,-0.1),(2.3,0.14),(2.05,-0.1)}{\fill[cV] \p circle (0.04);}
+  \draw[<->, ink, line width=0.5pt] (0.75,0.02) -- (1.85,0.02) node[midway, above, font=\tn] {between networks};
+  \node[font=\tn, below, text=cY!70!black] at (0.45,-0.3) {UNSW}; \node[font=\tn, below, text=cV] at (2.15,-0.3) {BoT};
+\end{scope}
+\node[anchor=west, font=\tn, align=left] at ($(d3.north west)+(2.85,-0.8)$) {vs. attack\\to benign\\within one};
+% (d) label-budget law
+\node[card, minimum width=42mm, minimum height=15mm, anchor=north west] (d4) at (9.2,-4.55) {};
+\node[anchor=north west, font=\tn\bfseries, text=cA!85!black] at ($(d4.north west)+(0.08,-0.05)$) {Label-budget law $k_{95}$};
+\begin{scope}[shift={($(d4.north west)+(0.35,-1.3)$)}]
+  \draw[mute, ->, line width=0.4pt] (0,0) -- (2.2,0) node[right, font=\tn] {$k$};
+  \draw[mute, ->, line width=0.4pt] (0,0) -- (0,0.88);
+  \draw[ink, dotted] (0,0.78) -- (2.1,0.78);
+  \node[font=\tn, anchor=east] at (0,0.78) {$F_\infty$};
+  \draw[cA, line width=0.8pt, domain=0.05:2.1, samples=40] plot (\x, {0.78-0.68*exp(-1.5*\x)});
+  \foreach \x in {0.15,0.6,1.2}{\fill[cA] (\x,{0.78-0.68*exp(-1.5*\x)}) circle (0.045);}
+  \draw[cR, dashed, line width=0.5pt] (1.75,0) -- (1.75,0.74); \node[font=\tn, text=cR, below] at (1.75,0) {$k_{95}$};
+\end{scope}
+\node[anchor=west, font=\tn, align=left] at ($(d4.north west)+(2.75,-0.85)$) {labels per\\class for\\95\% of $F_\infty$};
+
+% =====================================================================================
+% (4) questions and outputs
+% =====================================================================================
+\fill[bgD, rounded corners=6pt] (13.8,0.55) rectangle (17.85,-6.55);
+\node[pill=cC, anchor=west] at (13.95,0.85) {4\;\;Questions and outputs};
+\newcommand{\rqbox}[5]{% name, y, label, question, colour
+  \node[card, minimum width=37.5mm, minimum height=10.8mm, anchor=north west] (#1) at (14.0,#2) {};
+  \node[badge=#5, anchor=north west] at ($(#1.north west)+(0.08,-0.07)$) {#3};
+  \node[anchor=north west, font=\tn, align=left, text width=34mm] at ($(#1.north west)+(0.08,-0.33)$) {#4};
+}
+\rqbox{q1}{0.3}{RQ1 data}{How many duplicates and conflicts, and how much do they inflate F1?}{cB}
+\rqbox{q2}{-0.88}{RQ2 ceiling}{What accuracy do the data allow, and how far is each model from it?}{cA}
+\rqbox{q3}{-2.06}{RQ3 transfer}{Does a detector from other networks help, with the same or a different schema?}{cV}
+\rqbox{q4}{-3.24}{RQ4 labels}{How many labels does a new site need; what do unlabelled flows add?}{cC}
+\node[rounded corners=2.5pt, fill=cC!12, draw=cC!70, line width=0.6pt, minimum width=37.5mm, minimum height=15mm, anchor=north west, align=left, text width=35mm, font=\tn] (out) at (14.0,-4.6) {%
+  {\bfseries\color{cC!70!black} Outputs}\\[1pt]
+  $\bullet$ benchmark health card\\
+  $\bullet$ data-centric evaluation checklist\\
+  $\bullet$ code and every logged run};
+\draw[flow] (q4.south) -- (out.north);
+
+% =====================================================================================
+% arrows between panels
+% =====================================================================================
+\draw[flow, line width=0.8pt] (4.27,-2.6) -- (4.48,-2.6);
+\draw[flow, line width=0.8pt] (8.77,-2.6) -- (8.98,-2.6);
+\draw[flow, line width=0.8pt] (13.57,-2.6) -- (13.78,-2.6);
+\end{tikzpicture}
+\end{document}
