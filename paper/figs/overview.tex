@@ -1,0 +1,69 @@
+% Study overview (TikZ). Included with \input{figs/overview.tex} inside a figure* environment.
+\begin{tikzpicture}[
+    font=\sffamily\scriptsize, >=Stealth, node distance=3mm,
+    bench/.style={draw=#1!70!black, fill=#1!12, rounded corners=2pt, minimum width=29mm, minimum height=4.6mm, inner sep=1.5pt, align=center},
+    stage/.style 2 args={draw=#1!75!black, fill=#1!8, rounded corners=4pt, line width=0.6pt, align=flush left, inner sep=3pt, text width=#2},
+    head/.style={font=\sffamily\scriptsize\bfseries, text=#1!70!black},
+    arr/.style={->, line width=0.8pt, draw=black!55},
+]
+\definecolor{cBlue}{HTML}{257DE0}\definecolor{cOrange}{HTML}{F47230}\definecolor{cAqua}{HTML}{00B894}
+\definecolor{cYellow}{HTML}{F2A600}\definecolor{cMagenta}{HTML}{EE7FAC}\definecolor{cGreen}{HTML}{008A17}
+\definecolor{cViolet}{HTML}{6A4CE2}\definecolor{cGray}{HTML}{6B6B6B}
+
+% ---------------- benchmarks
+\node[head=cGray] (bh) {Six public benchmarks};
+\node[bench=cBlue,   below=1.2mm of bh] (b1) {CICIoT2023 \textcolor{black!55}{\,|\,CIC tool}};
+\node[bench=cOrange, below=1.0mm of b1] (b2) {Edge-IIoTset \textcolor{black!55}{\,|\,Wireshark}};
+\node[bench=cAqua,   below=1.0mm of b2] (b3) {N-BaIoT \textcolor{black!55}{\,|\,Kitsune}};
+\node[bench=cYellow, below=1.0mm of b3] (b4) {UNSW-NB15 \textcolor{black!55}{\,|\,NetFlow-v3}};
+\node[bench=cMagenta,below=1.0mm of b4] (b5) {BoT-IoT \textcolor{black!55}{\,|\,NetFlow-v3}};
+\node[bench=cGreen,  below=1.0mm of b5] (b6) {IoT-23 \textcolor{black!55}{\,|\,Zeek}};
+\draw[decorate, decoration={brace, amplitude=3pt, mirror}, black!50] ([xshift=-1.5mm]b4.north west) -- ([xshift=-1.5mm]b5.south west)
+   node[midway, left=2pt, align=center, font=\sffamily\tiny, text=black!60] {same\\schema};
+\node[fit=(bh)(b1)(b6), draw=black!25, dashed, rounded corners=4pt, inner sep=2pt] (B) {};
+
+% ---------------- audit and protocol
+\node[stage={cOrange}{30mm}, right=6mm of B.north east, anchor=north west] (audit) {%
+  {\bfseries\color{cOrange!70!black} RQ1\;Data audit}\\[1pt]
+  $\bullet$ exact duplicates\\
+  $\bullet$ conflicting labels\\
+  $\bullet$ precision collapse (float32)\\
+  $\bullet$ leakage inflation of F1};
+\node[stage={cGray}{30mm}, below=3mm of audit] (proto) {%
+  {\bfseries\color{black!70} Clean protocol}\\[1pt]
+  $\bullet$ de-duplicate, drop conflicts\\
+  $\bullet$ single precision, signed log\\
+  $\bullet$ $\le$5{,}000 flows per class\\
+  $\bullet$ 60/10/30 split, 10 seeds};
+\draw[arr] (B.east |- audit.west) -- (audit.west);
+\draw[arr] (audit) -- (proto);
+
+% ---------------- research questions
+\node[stage={cBlue}{41mm}, right=6mm of audit.north east, anchor=north west] (rq2) {%
+  {\bfseries\color{cBlue!70!black} RQ2\;Ceiling}\\[1pt]
+  LR, MLP, Set Transformer, RF, GBDT;\\
+  data diagnostics: $k$NN class purity and the 1-NN Bayes-error bound};
+\node[stage={cViolet}{41mm}, below=2.2mm of rq2] (rq3) {%
+  {\bfseries\color{cViolet!70!black} RQ3\;Transfer}\\[1pt]
+  (a) same schema: UNSW-NB15\,$\leftrightarrow$\,BoT-IoT;\\
+  (b) cross schema: ontology-based federated model, leave one site out};
+\node[stage={cAqua}{41mm}, below=2.2mm of rq3] (rq4) {%
+  {\bfseries\color{cAqua!60!black} RQ4\;Labels}\\[1pt]
+  $k\in\{5,20,100\}$ labels per class;\\
+  self-training and self-supervised pretraining on unlabelled traffic};
+\draw[arr] (proto.east) -- ++(3mm,0) |- (rq2.west);
+\draw[arr] (proto.east) -- ++(3mm,0) |- (rq3.west);
+\draw[arr] (proto.east) -- ++(3mm,0) |- (rq4.west);
+
+% ---------------- findings
+\node[stage={cGreen}{47mm}, right=6mm of rq2.north east, anchor=north west] (F) {%
+  {\bfseries\color{cGreen!70!black} Findings}\\[2pt]
+  \textbf{F1}\; In three releases most rows are duplicates; two N-BaIoT classes collapse in float32.\\[2pt]
+  \textbf{F2}\; Gradient boosting is best on all six; its error is close to the bound set by the data.\\[2pt]
+  \textbf{F3}\; The two networks are easier to tell apart than attack from benign traffic.\\[2pt]
+  \textbf{F4}\; 100 labels per class give most of the full-label score; unlabelled traffic adds about one point.\\[3pt]
+  {\bfseries\color{cGreen!70!black}$\Rightarrow$ data-centric evaluation checklist}};
+\draw[arr] (rq2.east) -- (rq2.east -| F.west);
+\draw[arr] (rq3.east) -- (rq3.east -| F.west);
+\draw[arr] (rq4.east) -- (rq4.east -| F.west);
+\end{tikzpicture}
