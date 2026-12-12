@@ -1,0 +1,25 @@
+{
+ "site": "unsw",
+ "note": "NetFlow-v3 thinned release (AFTA repository, prep_sites.py)",
+ "rows_in": 90879,
+ "rows_after_dedup_and_ambiguity": 64942,
+ "rows_kept": 30399,
+ "n_features": 46,
+ "classes": {
+  "Analysis": 763,
+  "Backdoor": 2094,
+  "Benign": 5000,
+  "DoS": 3218,
+  "Exploits": 5000,
+  "Fuzzers": 5000,
+  "Generic": 3294,
+  "Reconnaissance": 5000,
+  "Shellcode": 1030
+ },
+ "families": {
+  "Benign": 5000,
+  "DoS": 3218,
+  "Recon": 5763,
+  "Malware": 16418
+ }
+}

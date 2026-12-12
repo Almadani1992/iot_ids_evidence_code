@@ -1,0 +1,34 @@
+{
+ "site": "edge",
+ "note": "from edge.npz (signed-log already applied)",
+ "rows_in": 79202,
+ "rows_after_dedup_and_ambiguity": 73745,
+ "rows_kept": 61745,
+ "n_features": 34,
+ "classes": {
+  "Backdoor": 5000,
+  "DDoS_HTTP": 5000,
+  "DDoS_ICMP": 5000,
+  "DDoS_TCP": 5000,
+  "DDoS_UDP": 544,
+  "Fingerprinting": 844,
+  "MITM": 357,
+  "Normal": 5000,
+  "Password": 5000,
+  "Port_Scanning": 5000,
+  "Ransomware": 5000,
+  "SQL_injection": 5000,
+  "Uploading": 5000,
+  "Vulnerability_scanner": 5000,
+  "XSS": 5000
+ },
+ "families": {
+  "Benign": 5000,
+  "DoS": 15544,
+  "Recon": 10844,
+  "Web": 15000,
+  "BruteForce": 5000,
+  "Spoofing": 357,
+  "Malware": 10000
+ }
+}

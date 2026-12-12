@@ -1,0 +1,24 @@
+{
+ "site": "nbaiot",
+ "note": "from nbaiot.npz (signed-log already applied)",
+ "rows_in": 106800,
+ "rows_after_dedup_and_ambiguity": 80861,
+ "rows_kept": 45000,
+ "n_features": 115,
+ "classes": {
+  "benign": 5000,
+  "gafgyt_combo": 5000,
+  "gafgyt_junk": 5000,
+  "gafgyt_scan": 5000,
+  "mirai_ack": 5000,
+  "mirai_scan": 5000,
+  "mirai_syn": 5000,
+  "mirai_udp": 5000,
+  "mirai_udpplain": 5000
+ },
+ "families": {
+  "Benign": 5000,
+  "DoS": 30000,
+  "Recon": 10000
+ }
+}

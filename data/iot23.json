@@ -1,0 +1,22 @@
+{
+ "site": "iot23",
+ "note": "IoT-23 cleaned Zeek conn logs (arpangl/IoT2026), ports dropped",
+ "rows_in": 104701,
+ "rows_after_dedup_and_ambiguity": 58059,
+ "rows_kept": 30000,
+ "n_features": 50,
+ "classes": {
+  "Attack": 5000,
+  "Benign": 5000,
+  "C&C": 5000,
+  "DDoS": 5000,
+  "Okiru": 5000,
+  "PortScan": 5000
+ },
+ "families": {
+  "Benign": 5000,
+  "DoS": 5000,
+  "Recon": 5000,
+  "Malware": 15000
+ }
+}

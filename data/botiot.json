@@ -1,0 +1,19 @@
+{
+ "site": "botiot",
+ "note": "NetFlow-v3 thinned release (AFTA repository, prep_sites.py)",
+ "rows_in": 64509,
+ "rows_after_dedup_and_ambiguity": 38136,
+ "rows_kept": 12067,
+ "n_features": 46,
+ "classes": {
+  "Benign": 1137,
+  "DDoS": 5000,
+  "DoS": 5000,
+  "Reconnaissance": 930
+ },
+ "families": {
+  "Benign": 1137,
+  "DoS": 10000,
+  "Recon": 930
+ }
+}

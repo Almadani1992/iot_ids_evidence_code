@@ -1,0 +1,26 @@
+{
+ "site": "ciciot",
+ "note": "from ciciot.npz (signed-log already applied)",
+ "rows_in": 73160,
+ "rows_after_dedup_and_ambiguity": 73159,
+ "rows_kept": 31160,
+ "n_features": 37,
+ "classes": {
+  "Benign": 5000,
+  "BruteForce": 416,
+  "DDoS": 5000,
+  "DoS": 5000,
+  "Mirai": 5000,
+  "Recon": 5000,
+  "Spoofing": 5000,
+  "Web": 744
+ },
+ "families": {
+  "Benign": 5000,
+  "DoS": 15000,
+  "Recon": 5000,
+  "Web": 744,
+  "BruteForce": 416,
+  "Spoofing": 5000
+ }
+}
